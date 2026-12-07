@@ -1,21 +1,37 @@
 # FiNaNi
 
-App móvil para llevar el control de gastos con tarjetas de crédito. Proyecto de aprendizaje de Flutter, con requisitos y tareas pensadas para un principiante.
+Aplicación móvil **100% local y sin conexión** para llevar el control de gastos y pagos de tarjetas de crédito, desarrollada con Flutter.
 
-## Documentos
+## Funcionalidades de la app
 
-- [Requerimientos de producto](./docs/requerimientos.md) — alcance, reglas de negocio, modelo de datos, seguridad y criterios de aceptación.
-- [Plan de tareas atómicas](./docs/plan-de-tareas.md) — 26 tareas de menos de una hora, con dependencias, Git y protocolo de enseñanza.
+- **Gestión de tarjetas:** registro, edición y archivo de múltiples tarjetas de crédito, con representación visual tipo tarjeta física (color, banco, marca, últimos 4 dígitos `•••• 1234`, titular y vencimiento).
+- **Control de saldos:** cálculo claro de **deuda actual** (`Σ gastos − Σ pagos`), **saldo disponible** (`límite − deuda actual`) y deuda total consolidada de tarjetas activas.
+- **Registro rápido de movimientos:** alta de gastos y pagos con validación de montos (sin permitir pagos mayores a la deuda actual) e historial unificado ordenado cronológicamente.
+- **Fechas y alertas:** cálculo automático de la próxima fecha de corte y fecha límite de pago, con alertas visibles dentro de la app cuando un pago está próximo (≤ 5 días) o vencido.
+- **Privacidad y seguridad:**
+  - Base de datos **SQLite local** cifrada en reposo con **SQLCipher (AES-256)**.
+  - Llave de cifrado generada en el primer arranque y almacenada en **Keystore (Android) / Keychain (iOS)** mediante `flutter_secure_storage`.
+  - Bloqueo de la aplicación con PIN o biometría (`local_auth`) y ocultamiento de contenido sensible en capturas de pantalla y selector de apps.
+  - Exclusión de respaldos automáticos en la nube y prohibición por diseño de almacenar números completos de tarjeta (PAN), CVV o NIP.
 
-## Estado
+## Cómo fue desarrollado
 
-- Proyecto Flutter creado en [`finani/`](./finani) con el paquete `finani`.
-- `lib/main.dart` ya muestra el "¡Hola Flutter!" de la tarea T01.
-- `flutter analyze` reporta 1 error: el test por defecto busca `MyApp`. Se corrige en **T02**.
-- Repositorio Git: **pendiente de inicializar en T00**.
-- Siguiente tarea: **T00 — Repositorio Git, ramas y primer commit**, luego T02.
+- **Framework y diseño:** Flutter 3.50.2 con **Material 3** (`package:material_ui/material_ui.dart`) y localización en español de México (`es-MX`, moneda `MXN`).
+- **Arquitectura por capas:** separación de responsabilidades en `core/` (utilidades de dinero en centavos e IDs), `models/` (modelos y validaciones), `data/` (persistencia local), `state/` (gestión de estado), `screens/` (pantallas) y `widgets/` (componentes reutilizables).
+- **Precisión financiera:** todos los montos se almacenan como enteros en centavos (`int`) para evitar errores de redondeo en punto flotante.
+- **Flujo de trabajo y calidad:** desarrollo incremental por tareas en ramas `feature/*` integradas a `develop` y `main` mediante **Conventional Commits**, respaldado por pruebas unitarias y verificación continua con `flutter analyze`.
 
-## Cómo correr
+## Documentación
+
+- [Requerimientos de producto](./docs/requerimientos.md) — alcance, reglas de negocio, modelo de datos y seguridad.
+- [Plan de tareas](./docs/plan-de-tareas.md) — desglose técnico e hitos de implementación.
+
+## Estado actual
+
+- Repositorio Git inicializado con ramas `main` y `develop`.
+- Completadas: estructura base de la app, tema Material 3, utilidades de dinero en centavos (`MXN`) e IDs, y pruebas unitarias iniciales (`flutter analyze` y `flutter test` en verde).
+
+## Cómo ejecutar
 
 ```powershell
 cd C:\Users\kirit\Documents\projects\FiNaNi\finani
@@ -29,43 +45,7 @@ flutter run -d edge
 | Flutter 3.50.2 | ✅ instalado y en PATH |
 | Git | ✅ |
 | VS Code | ✅ |
-| Android SDK | ❌ pendiente (necesario para T21) |
+| Android SDK | ❌ pendiente (necesario para build Android) |
 | Chrome | ❌ usar Edge |
-| Visual Studio (C++) | ❌ no necesario para el MVP |
 
 La entrega final se valida en Android. Compilar para iOS requiere macOS.
-
-## Repositorio y Git
-
-- Un solo repositorio en la raíz `FiNaNi/`, **privado**.
-- Ramas: `main` (estable), `develop` (integración), `feature/Txx-*`, `fix/*`, `release/vX.Y.Z`.
-- Commits atómicos con **Conventional Commits** (`feat:`, `fix:`, `docs:`…).
-- Cada versión se integra desde `release/*` a `main` y se etiqueta con `vX.Y.Z`.
-- `gitleaks` antes de cada push. Nunca se suben keystores, `.env`, tokens ni bases de datos.
-
-Flujo completo en [requerimientos.md §16](./docs/requerimientos.md#16-flujo-de-git-y-repositorio).
-
-## Base de datos y seguridad
-
-- Desarrollo temprano en Edge: adaptador temporal con `shared_preferences`.
-- App terminada: **SQLite local** (`sqflite`) cifrado con **SQLCipher** (AES-256).
-- Llave de cifrado en **Keystore / Keychain** con `flutter_secure_storage`.
-- Bloqueo con PIN/biometría y capturas deshabilitadas.
-- Nunca se guardan PAN completo, CVV, NIP ni tokens bancarios.
-- Backups de la base de datos desactivados/excluidos.
-
-Detalle completo en [requerimientos.md §8.1](./docs/requerimientos.md#81-seguridad-y-privacidad-de-datos).
-
-## Nota de versión: Material
-
-En Flutter 3.50.2 el paquete Material se importa así:
-
-```dart
-import 'package:material_ui/material_ui.dart';
-```
-
-`package:flutter/material.dart` está **deprecado** desde Flutter 3.47. El template del proyecto ya incluye `material_ui`, así que no hay que agregarlo.
-
-## Regla para el agente que enseña
-
-Una tarea por sesión, un concepto nuevo a la vez, ejemplo mínimo antes de la solución, verificación con `flutter analyze` y un commit atómico al terminar. El protocolo completo está en [plan-de-tareas.md](./docs/plan-de-tareas.md).

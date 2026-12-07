@@ -29,6 +29,7 @@ Estas reglas son obligatorias. Si no se cumplen, la tarea no cuenta como termina
 9. **Actualizar el checklist** de la sección 5 al terminar.
 10. **Español claro.** Sin jerga sin explicar. Nada de "simplemente hazlo así".
 11. **Git en cada tarea:** crear la rama, hacer commits atómicos y mergear a `develop` antes de cerrar. Nunca trabajar directo en `main`.
+12. **Explicar cada pieza nueva antes de usarla:** cuando aparezca por primera vez una palabra clave, parámetro o concepto de Dart/Flutter (como `@override`, `Widget`, `BuildContext`, `const`, `child` vs `body`, `home:`, `int?`), explicarlo primero en lenguaje sencillo antes de pedirle al alumno que escriba el código; nunca saltarse esos detalles ni darlos por sabidos. Responder cualquier duda puntual antes de avanzar al siguiente paso.
 
 ### Prompt para iniciar cada sesión
 
@@ -441,10 +442,10 @@ Si solo hay un fin de semana, hacer **T00 → T17** en orden. Eso ya es una app 
 ## 5. Checklist de progreso
 
 ### M0 — Preparación
-- [ ] T00 Repositorio Git, ramas y primer commit
+- [x] T00 Repositorio Git, ramas y primer commit
 - [x] T01 Verificar proyecto y correr en Edge
-- [ ] T02 Shell, tema y estructura
-- [ ] T03 Dinero en centavos y formato
+- [x] T02 Shell, tema y estructura
+- [x] T03 Dinero en centavos y formato
 - [ ] T04 Modelo de tarjeta
 
 ### M1 — Tarjetas

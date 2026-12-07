@@ -11,3 +11,5 @@ key.properties
 *.sqlite3
 
 .concord/
+
+.docs/
